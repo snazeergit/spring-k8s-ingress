@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: microservices-ingress
+spec:
+  rules:
+    - host: javatechie.com
+      http:
+        paths:
+          - path: /api/v1/course
+            pathType: Prefix
+            backend:
+              service:
+                name: course-service
+                port:
+                  number: 80
+          - path: /api/v1/blog
+            pathType: Prefix
+            backend:
+              service:
+                name: blog-service
+                port:
+                  number: 80
